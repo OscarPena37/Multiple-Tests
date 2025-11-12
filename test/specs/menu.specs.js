@@ -20,5 +20,9 @@ describe('HAMBURGERRRR test', () => {
         await MenuPage.openMenu()
         await MenuPage.clickLogout()
     })
-
+    it('should open about menu', async () => {
+        await MenuPage.openMenu()
+        await MenuPage.clickAbout()
+    })
 })
+ 

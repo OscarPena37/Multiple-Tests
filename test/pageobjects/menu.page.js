@@ -8,7 +8,9 @@ class MenuPage extends page {
   get about() {return $('#about_sidebar_link')}
   get logout() {return $('#logout_sidebar_link')}
   get menu() {return $('.bm-menu-wrap')}
-
+  get about() {return $('#about_sidebar_link')}
+  get sauceLabs() {return $('#__next')}
+ 
   async openMenu() {
      await this.menuButton.click()
      await expect(this.menu).toBeDisplayed()
@@ -23,9 +25,13 @@ class MenuPage extends page {
      await this.logout.click()
      await expect(browser).toHaveUrl(expect.stringContaining('saucedemo'))
   }
+  async clickAbout(){
+   await this.about.click()
+   expect(this.sauceLabs).toBeDisplayed()
+  }
 
   open(){
      return super.open('')
   }
 }
-module.exports = new MenuPage()
+module.exports = new MenuPage() 

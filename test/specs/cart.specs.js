@@ -1,5 +1,6 @@
 const LoginPage = require('../pageobjects/login.page')
 const CartPage = require('../pageobjects/cart.page')
+const cartPage = require('../pageobjects/cart.page')
 
 describe('Cart Page Testssss', () => {
 
@@ -13,19 +14,15 @@ describe('Cart Page Testssss', () => {
     })
 
     it('should open cart and verify item', async () => {
-        await CartPage.addItem()
-        await CartPage.openCart()
-        await CartPage.verifyItemInCart()
+        await CartPage.addBackpackItemTest()
     })
 
     it('should remove item', async () => {
-        await CartPage.addItem()
-        await CartPage.removeItem()
+        await CartPage.removeItemTest()
     })
 
     it('should continue shopping from cart', async () => {
         await CartPage.openCart()
         await CartPage.continueShopping()
-    })
-
+    }) 
 })
