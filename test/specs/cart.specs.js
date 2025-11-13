@@ -21,8 +21,21 @@ describe('Cart Page Testssss', () => {
         await CartPage.removeItemTest()
     })
 
+    it('should remove multiple items', async () => {
+        await CartPage.removeMultipleItems()
+    })
+
+    it('should go to checkout', async () => {
+        await CartPage.checkoutTest()
+    })
+
+    it('should go to correct item', async () => {
+        await CartPage.correctItemTest()
+    })
+
     it('should continue shopping from cart', async () => {
         await CartPage.openCart()
         await CartPage.continueShopping()
     }) 
 })
+ 

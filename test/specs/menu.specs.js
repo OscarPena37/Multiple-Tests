@@ -1,6 +1,7 @@
 const loginPage = require('../pageobjects/login.page')
+const menuPage = require('../pageobjects/menu.page')
 const MenuPage = require('../pageobjects/menu.page')
-
+ 
 describe('HAMBURGERRRR test', () => {
     beforeEach (async () => {
         await loginPage.open ()
@@ -20,9 +21,19 @@ describe('HAMBURGERRRR test', () => {
         await MenuPage.openMenu()
         await MenuPage.clickLogout()
     })
+
+     it('should return to all items', async () => {
+        await MenuPage.allItems()
+    })
+    
+    it('should reset app state', async () => {
+        await MenuPage.clickReset()
+    })
+
     it('should open about menu', async () => {
         await MenuPage.openMenu()
         await MenuPage.clickAbout()
     })
-})
+    
+ })
  
